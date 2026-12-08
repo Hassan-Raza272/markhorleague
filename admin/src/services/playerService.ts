@@ -104,7 +104,9 @@ function mapPlayer(id: string, data: Record<string, unknown>): Player {
 
 export async function isSuperAdmin(uid: string): Promise<boolean> {
   const adminSnap = await getDoc(doc(db, COLLECTIONS.ADMINS, uid));
-  if (adminSnap.exists()) return true;
+  if (adminSnap.exists() && adminSnap.data().role !== 'FRANCHISE_ADMIN') {
+    return true;
+  }
   const userSnap = await getDoc(doc(db, COLLECTIONS.USERS, uid));
   return userSnap.exists() && userSnap.data().role === 'SUPER_ADMIN';
 }
