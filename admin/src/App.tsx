@@ -11,6 +11,7 @@ import { AuditLogPage } from './pages/AuditLogPage';
 import { PublicListPage } from './pages/PublicListPage';
 import { PublicPlayersPage } from './pages/PublicPlayersPage';
 import { DraftBoardPage } from './pages/DraftBoardPage';
+import { PlayerPortalPage } from './pages/PlayerPortalPage';
 
 const queryClient = new QueryClient();
 
@@ -103,6 +104,10 @@ function AppRoutes() {
           </ProtectedRoute>
         }
       />
+      <Route path="/register" element={<PlayerPortalPage initialAuthMode="register" />} />
+      <Route path="/player" element={<PlayerPortalPage initialAuthMode="login" />} />
+      <Route path="/player/register" element={<PlayerPortalPage initialAuthMode="register" />} />
+      <Route path="/player/login" element={<PlayerPortalPage initialAuthMode="login" />} />
       <Route path="/public" element={<PublicPlayersPage />} />
       <Route path="/draft-board" element={<DraftBoardPage />} />
       <Route path="*" element={<Navigate to="/" replace />} />
