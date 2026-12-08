@@ -8,6 +8,7 @@ import {
   Activity,
   MonitorPlay,
   ExternalLink,
+  UserPlus,
 } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 
@@ -65,6 +66,16 @@ export function Sidebar() {
           className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-mcl-silver-400 hover:bg-mcl-forest-800 hover:text-white border border-transparent transition-all">
           <MonitorPlay size={18} />
           <span className="flex-1">Draft Board (LED)</span>
+          <ExternalLink size={14} className="opacity-60" />
+        </a>
+
+        <a
+          href="/register"
+          target="_blank"
+          rel="noreferrer"
+          className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-mcl-silver-400 hover:bg-mcl-forest-800 hover:text-white border border-transparent transition-all">
+          <UserPlus size={18} />
+          <span className="flex-1">Player Registration</span>
           <ExternalLink size={14} className="opacity-60" />
         </a>
       </nav>

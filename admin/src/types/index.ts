@@ -1,4 +1,4 @@
-export type UserRole = 'PLAYER' | 'SUPER_ADMIN';
+export type UserRole = 'PLAYER' | 'SUPER_ADMIN' | 'FRANCHISE_ADMIN';
 
 export type RegistrationStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
 
@@ -58,6 +58,29 @@ export interface Player {
   approvedBy?: string;
   rejectedAt?: Date;
   rejectedBy?: string;
+}
+
+export interface RegistrationFormData {
+  fullName: string;
+  fatherName: string;
+  phone: string;
+  email: string;
+  cnic: string;
+  dateOfBirth: string;
+  age: number;
+  city: string;
+  address: string;
+  role: PlayingRole;
+  battingStyle: BattingStyle;
+  bowlingStyle: BowlingStyle;
+  yearsOfExperience: number;
+  previousClub?: string;
+  achievements?: string;
+  shirtNumber?: string;
+  kitSize?: KitSize;
+  currentClub?: string;
+  description?: string;
+  videoUrl?: string;
 }
 
 export interface LeagueSettings {
