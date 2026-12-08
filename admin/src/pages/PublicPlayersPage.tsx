@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { collection, getDocs } from 'firebase/firestore';
 import { db } from '../firebase/config';
@@ -47,6 +48,18 @@ export function PublicPlayersPage() {
           Official Registered Players
         </p>
         <div className="w-16 h-1 bg-mcl-gold-500 mx-auto mt-4 rounded" />
+        <div className="mt-6 flex justify-center gap-3">
+          <Link
+            to="/register"
+            className="inline-flex items-center px-5 py-2.5 rounded-xl bg-mcl-lime-500 hover:bg-mcl-lime-400 text-mcl-forest-950 font-extrabold text-sm transition shadow-lg shadow-mcl-lime-500/20">
+            Register as a Player
+          </Link>
+          <Link
+            to="/player/login"
+            className="inline-flex items-center px-5 py-2.5 rounded-xl bg-mcl-forest-800 border border-mcl-forest-600 text-white hover:border-mcl-lime-500/50 font-bold text-sm transition">
+            Player Sign In
+          </Link>
+        </div>
       </header>
 
       <main className="max-w-6xl mx-auto px-4 pb-16">
