@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { UserPlus } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import toast from 'react-hot-toast';
 
@@ -83,6 +84,25 @@ export function LoginPage() {
             {loading ? 'Signing in...' : 'Sign In'}
           </button>
         </form>
+
+        <div className="mt-5 bg-mcl-forest-800/80 rounded-2xl border border-mcl-forest-600 p-5 text-center space-y-3">
+          <p className="text-sm text-mcl-silver-400">
+            Are you a cricket player looking to register or check your status?
+          </p>
+          <div className="flex flex-col sm:flex-row gap-2.5">
+            <Link
+              to="/register"
+              className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-mcl-forest-900 border border-mcl-lime-500/60 text-mcl-lime-500 font-bold text-sm hover:bg-mcl-lime-500/10 transition">
+              <UserPlus size={16} />
+              Register as Player
+            </Link>
+            <Link
+              to="/player/login"
+              className="flex-1 inline-flex items-center justify-center py-2.5 px-4 rounded-xl bg-mcl-forest-900 border border-mcl-forest-600 text-mcl-silver-100 font-bold text-sm hover:border-mcl-lime-500/50 transition">
+              Player Sign In
+            </Link>
+          </div>
+        </div>
       </div>
     </div>
   );
